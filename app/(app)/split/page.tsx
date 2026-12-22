@@ -1,7 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { getCurrentWorkspace } from '@/lib/workspace';
 import { getSubscription } from '@/lib/subscription';
-import { getPricing } from '@/lib/pricing';
 import { DividirClient } from './DividirClient';
 import type { ContactLite } from './types';
 
@@ -31,14 +30,11 @@ const DividirPage = async () => {
       return a.name.localeCompare(b.name);
     });
 
-  const pricing = getPricing();
 
   return (
     <DividirClient
       contacts={contacts as ContactLite[]}
       hasOcrAccess={subscription.hasOcr}
-      trialDaysLeft={subscription.daysLeftInTrial}
-      pricing={pricing}
     />
   );
 };

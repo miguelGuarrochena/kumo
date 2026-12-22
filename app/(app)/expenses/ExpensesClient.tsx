@@ -22,7 +22,6 @@ import { Pagination } from '@/components/Pagination';
 import type { ExtractedExpense } from '@/lib/ocr/types';
 import { formatMoney, convertAmount, type Currency } from '@/lib/currency';
 import { track } from '@/lib/analytics';
-import { startBillingCheckout } from '@/lib/billing/startCheckout';
 import type { CategoryLite, ContactLite, Expense, ExpenseWithSplits } from './types';
 import { monthShift, formatMonth } from './utils';
 import { ExpenseRow } from './ExpenseRow';
@@ -62,8 +61,6 @@ type Props = {
   filters: Filters;
   hasOcrAccess: boolean;
   hasWa: boolean;
-  trialDaysLeft: number | null;
-  pricing: import('@/lib/pricing').Pricing;
   recurringSuggestions: RecurringSuggestion[];
 };
 
@@ -88,8 +85,6 @@ export const ExpensesClient = ({
   filters,
   hasOcrAccess,
   hasWa,
-  trialDaysLeft,
-  pricing,
   recurringSuggestions,
 }: Props) => {
   const router = useRouter();
@@ -140,7 +135,6 @@ export const ExpensesClient = ({
   const scanWrapRef = useRef<HTMLDivElement>(null);
   useClickOutside(scanWrapRef, scanMenuOpen, () => setScanMenuOpen(false));
   const [ocrPaywallOpen, setOcrPaywallOpen] = useState(false);
-  const [ocrCheckoutLoading, setOcrCheckoutLoading] = useState<string | null>(null);
   const [ocrLoading, setOcrLoading] = useState(false);
   const [ocrPreviewUrl, setOcrPreviewUrl] = useState<string | null>(null);
   const [aiSuggestion, setAiSuggestion] = useState<ExtractedExpense | null>(null);
@@ -1290,27 +1284,7 @@ export const ExpensesClient = ({
         debtorName={splitPay?.debtorName}
       />
 
-      <OcrPaywallSheet
-        open={ocrPaywallOpen}
-        onClose={() => setOcrPaywallOpen(false)}
-        pricing={pricing}
-        product="ocr"
-        loadingKey={ocrCheckoutLoading}
-        trialDaysLeft={trialDaysLeft}
-        onCheckout={async (product, interval) => {
-          const key = `${product}-${interval}`;
-          setOcrCheckoutLoading(key);
-          try {
-            const data = await startBillingCheckout(product, interval);
-            if (data.url) window.location.href = data.url;
-            else toast.error(data.error ?? t.billing.checkout_error);
-          } catch {
-            toast.error(t.billing.connect_error);
-          } finally {
-            setOcrCheckoutLoading(null);
-          }
-        }}
-      />
+      <OcrPaywallSheet open={ocrPaywallOpen} onClose={() => setOcrPaywallOpen(false)} />
 
       </>
       )}

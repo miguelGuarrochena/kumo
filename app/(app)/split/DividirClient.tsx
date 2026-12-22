@@ -7,15 +7,11 @@ import { useT } from '@/lib/i18n/client';
 type Props = {
   contacts: ContactLite[];
   hasOcrAccess: boolean;
-  trialDaysLeft: number | null;
-  pricing: import('@/lib/pricing').Pricing;
 };
 
 export const DividirClient = ({
   contacts,
   hasOcrAccess,
-  trialDaysLeft,
-  pricing,
 }: Props) => {
   const { t } = useT();
 
@@ -31,8 +27,6 @@ export const DividirClient = ({
       <DividirTab
         contacts={contacts}
         hasOcrAccess={hasOcrAccess}
-        trialDaysLeft={trialDaysLeft}
-        pricing={pricing}
       />
     </div>
   );

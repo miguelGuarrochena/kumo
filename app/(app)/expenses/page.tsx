@@ -2,7 +2,6 @@ import { createClient } from '@/lib/supabase/server';
 import { ExpensesClient } from './ExpensesClient';
 import { getRates, convertAmount, type Currency } from '@/lib/currency';
 import { getSubscription } from '@/lib/subscription';
-import { getPricing } from '@/lib/pricing';
 import { findRecurringCandidates, type ExpenseRecurringRow } from '@/lib/recurringSuggest';
 import { getCurrentWorkspace } from '@/lib/workspace';
 import { EXPENSES_PAGE_SIZE } from '@/lib/pagination';
@@ -273,7 +272,6 @@ const ExpensesPage = async ({
     }
   }
 
-  const pricing = getPricing();
 
   // Las sugerencias de recurrentes son un "nudge" para la vista principal.
   // Las calculamos solo en "Por mes" sin búsqueda/categoría activa, así no
@@ -317,8 +315,6 @@ const ExpensesPage = async ({
       rates={rates.rates}
       hasOcrAccess={subscription.hasOcr}
       hasWa={subscription.hasWa}
-      trialDaysLeft={subscription.daysLeftInTrial}
-      pricing={pricing}
       recurringSuggestions={recurringSuggestions}
       filters={{
         q: params.q ?? '',

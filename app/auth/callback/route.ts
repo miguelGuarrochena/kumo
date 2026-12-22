@@ -20,6 +20,12 @@ export async function GET(request: Request) {
     return NextResponse.redirect(googleCalendarCallback);
   }
 
+  // Con los registros cerrados en Supabase, Google vuelve con este error
+  // cuando el email no tiene cuenta.
+  if (searchParams.get('error_code') === 'signup_disabled') {
+    return NextResponse.redirect(`${origin}/auth/login?error=signup_disabled`);
+  }
+
   if (!code) {
     return NextResponse.redirect(`${origin}/auth/login?error=missing_code`);
   }

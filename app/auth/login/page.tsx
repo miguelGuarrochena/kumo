@@ -23,6 +23,7 @@ const LoginInner = () => {
     auth_failed: a.error_auth_failed,
     no_user: a.error_no_user,
     missing_code: a.error_missing_code,
+    signup_disabled: a.error_signup_disabled,
   };
 
   const [mode, setMode] = useState<Mode>('choose');
@@ -62,11 +63,13 @@ const LoginInner = () => {
       email: email.trim().toLowerCase(),
       options: {
         emailRedirectTo: buildCallbackUrl(),
-        shouldCreateUser: true,
+        // Kumo cierra: solo entran cuentas existentes.
+        shouldCreateUser: false,
       },
     });
     if (error) {
-      setError(error.message);
+      const noAccount = error.code === 'otp_disabled' || error.code === 'signup_disabled';
+      setError(noAccount ? a.error_signup_disabled : error.message);
       setLoading(false);
       return;
     }
@@ -85,6 +88,9 @@ const LoginInner = () => {
           </Link>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 text-center">
             {a.tagline}
+          </p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
+            {a.existing_accounts_only}
           </p>
         </div>
 

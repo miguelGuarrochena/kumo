@@ -4,39 +4,21 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Sparkles, Check, Loader2, XCircle } from 'lucide-react';
 import type { SubscriptionInfo } from '@/lib/subscription';
-import type { Pricing } from '@/lib/pricing';
-import type { CheckoutInterval, PlanProduct } from '@/lib/plans';
-import { startBillingCheckout } from '@/lib/billing/startCheckout';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
-import { ProPlansGrid } from '@/components/ProPlansGrid';
 import { useT } from '@/lib/i18n/client';
+import { formatShutdownDate } from '@/lib/shutdown';
 
 type Props = {
   sub: SubscriptionInfo;
-  pricing: Pricing;
   waUsageMonth?: number;
   waMonthlyCap?: number;
 };
 
-export const PlanSection = ({ sub, pricing, waUsageMonth = 0, waMonthlyCap = 200 }: Props) => {
+export const PlanSection = ({ sub, waUsageMonth = 0, waMonthlyCap = 200 }: Props) => {
   const { t, locale } = useT();
   const tb = t.billing;
   const [loading, setLoading] = useState<string | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
-
-  const openCheckout = async (product: PlanProduct, interval: CheckoutInterval) => {
-    const key = `${product}-${interval}`;
-    setLoading(key);
-    try {
-      const data = await startBillingCheckout(product, interval);
-      if (data.url) window.location.href = data.url;
-      else toast.error(data.error ?? tb.checkout_error);
-    } catch {
-      toast.error(tb.connect_error);
-    } finally {
-      setLoading(null);
-    }
-  };
 
   const cancelSub = async () => {
     setLoading('cancel');
@@ -70,9 +52,9 @@ export const PlanSection = ({ sub, pricing, waUsageMonth = 0, waMonthlyCap = 200
     sub.status === 'canceled' &&
     sub.currentPeriodEnd !== null &&
     sub.currentPeriodEnd.getTime() <= now;
+  const trialOrPlanEnded = trialEnded || subscriptionEnded;
   const isCanceledWithAccess =
     sub.status === 'canceled' && sub.currentPeriodEnd !== null && sub.currentPeriodEnd.getTime() > now;
-  const showCheckout = !isPaying && !isCanceledWithAccess && !isInActiveTrial;
   const dateFmt = (d: Date) => d.toLocaleDateString(locale === 'en' ? 'en-US' : 'es-AR');
 
   // Si la cuenta tiene bundle/wa pero WA está pending (no implementado),
@@ -116,9 +98,7 @@ export const PlanSection = ({ sub, pricing, waUsageMonth = 0, waMonthlyCap = 200
                 ? tb.subtitle_trial_day
                 : tb.subtitle_trial_days.replace('{n}', String(sub.daysLeftInTrial))
             )}
-            {!isPaying && !isInActiveTrial && !isCanceledWithAccess && (
-              trialEnded || subscriptionEnded ? tb.subtitle_expired : tb.subtitle_inactive
-            )}
+            {!isPaying && !isInActiveTrial && !isCanceledWithAccess && trialOrPlanEnded && tb.subtitle_expired}
           </p>
         </div>
       </div>
@@ -178,12 +158,10 @@ export const PlanSection = ({ sub, pricing, waUsageMonth = 0, waMonthlyCap = 200
         </button>
       )}
 
-      {(showCheckout || isCanceledWithAccess) && (
-        <ProPlansGrid
-          pricing={pricing}
-          onCheckout={openCheckout}
-          loadingKey={loading}
-        />
+      {!sub.isLifetime && (
+        <p className="text-sm text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/30 rounded-lg px-3 py-2">
+          {tb.sales_closed.replace('{date}', formatShutdownDate(locale))}
+        </p>
       )}
 
       <ConfirmDialog
