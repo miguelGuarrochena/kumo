@@ -4,10 +4,38 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import type { Database } from './database.types';
+import { DEMO_COOKIE, isApiAllowedInDemo } from '@/lib/demo/mode';
 
 type CookieToSet = { name: string; value: string; options?: CookieOptions };
 
 export async function updateSession(request: NextRequest) {
+  if (!request.cookies.has(DEMO_COOKIE)) return updateRealSession(request);
+
+  const { pathname } = request.nextUrl;
+
+  // Entrar con una cuenta real (o aceptar una invitación) termina la demo.
+  if (pathname.startsWith('/auth') || pathname.startsWith('/accept-invite')) {
+    request.cookies.delete(DEMO_COOKIE);
+    const response = await updateRealSession(request);
+    response.cookies.delete(DEMO_COOKIE);
+    return response;
+  }
+
+  if (pathname.startsWith('/admin')) {
+    return NextResponse.redirect(new URL('/dashboard', request.url));
+  }
+
+  // La demo no puede llegar a servicios reales (IA, emails, pagos, push).
+  if (pathname.startsWith('/api/') && !isApiAllowedInDemo(pathname)) {
+    return request.headers.get('sec-fetch-mode') === 'navigate'
+      ? NextResponse.redirect(new URL('/dashboard', request.url))
+      : NextResponse.json({ error: 'Demo' }, { status: 403 });
+  }
+
+  return NextResponse.next({ request });
+}
+
+async function updateRealSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
@@ -38,6 +66,8 @@ export async function updateSession(request: NextRequest) {
     url.pathname.startsWith('/auth') ||
     url.pathname === '/' ||
     url.pathname.startsWith('/legal') ||
+    url.pathname === '/demo' ||
+    url.pathname === '/demo/exit' ||
     url.pathname.startsWith('/accept-invite') ||
     url.pathname.startsWith('/api/') ||  // API routes manejan su propia auth (401 directo, no redirect)
     url.pathname.startsWith('/_next') ||

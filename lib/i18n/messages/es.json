@@ -1243,5 +1243,12 @@
     "error": "No se pudo descargar. Probá de nuevo.",
     "aria": "Aviso de cierre de Kumo",
     "landing_body": "Ya no se crean cuentas nuevas. Si ya tenés una, entrá para usarla y descargar tus datos."
+  },
+  "demo": {
+    "title": "Estás viendo una demo.",
+    "body": "Los datos son de ejemplo y los cambios no se guardan.",
+    "exit": "Salir de la demo",
+    "cta": "Ver la demo sin cuenta",
+    "aria": "Modo demo"
   }
 }

@@ -89,6 +89,13 @@ const HomePage = async () => {
             {t.login}
             <ArrowRight className="w-4 h-4" />
           </Link>
+          {/* <a> y no <Link>: el prefetch de Next activaría la demo. */}
+          <a
+            href="/demo"
+            className="block text-sm font-medium text-sky-700 dark:text-sky-300 underline underline-offset-2 hover:no-underline"
+          >
+            {m.demo.cta}
+          </a>
         </div>
       </section>
 

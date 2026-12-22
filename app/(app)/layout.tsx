@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
 import { Suspense } from 'react';
 import { createClient } from '@/lib/supabase/server';
 import { Sidebar } from '@/components/Sidebar';
@@ -14,8 +15,10 @@ import { InstallPrompt } from '@/components/InstallPrompt';
 import { CommandPalette } from '@/components/CommandPalette';
 import { QuickAddSheet } from '@/components/QuickAddSheet';
 import { QuickAddFab } from '@/components/QuickAddFab';
+import { DemoBanner } from '@/components/DemoBanner';
 import { ShutdownBanner } from '@/components/ShutdownBanner';
 import { findCurrentWorkspace } from '@/lib/workspace';
+import { DEMO_COOKIE } from '@/lib/demo/mode';
 import type { WorkspaceOption } from '@/components/WorkspaceSwitcher';
 
 const AppLayout = async ({ children }: { children: React.ReactNode }) => {
@@ -24,6 +27,7 @@ const AppLayout = async ({ children }: { children: React.ReactNode }) => {
 
   if (!user) redirect('/auth/login');
 
+  const isDemo = (await cookies()).has(DEMO_COOKIE);
   const ctx = await findCurrentWorkspace();
 
   if (!ctx) {
@@ -68,11 +72,13 @@ const AppLayout = async ({ children }: { children: React.ReactNode }) => {
       <Suspense fallback={null}>
         <NavigationProgress />
       </Suspense>
-      <UserIdentifier
-        userId={user.id}
-        email={user.email ?? undefined}
-        name={user.user_metadata?.full_name}
-      />
+      {!isDemo && (
+        <UserIdentifier
+          userId={user.id}
+          email={user.email ?? undefined}
+          name={user.user_metadata?.full_name}
+        />
+      )}
       <CloudDecorations />
       <Sidebar
         userEmail={user.email ?? ''}
@@ -85,7 +91,7 @@ const AppLayout = async ({ children }: { children: React.ReactNode }) => {
           workspaces={workspaces}
           activeWorkspaceId={ctx.workspaceId}
         />
-        <ShutdownBanner />
+        {isDemo ? <DemoBanner /> : <ShutdownBanner />}
         {/* DesktopTopBar es absolute: este wrapper evita que tape el banner. */}
         <div className="flex-1 flex flex-col min-h-0 relative">
           <DesktopTopBar />

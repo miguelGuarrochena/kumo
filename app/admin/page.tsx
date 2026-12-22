@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation';
+import { requireAdminUser } from '@/lib/admin';
 import { createServiceClient } from '@/lib/supabase/service';
 import { searchAuthUsers, type AuthUserLite } from '@/lib/admin/users';
 import { ADMIN_PAGE_SIZE } from '@/lib/pagination';
@@ -45,6 +47,10 @@ const toAdminRow = (
 };
 
 const AdminPage = async ({ searchParams }: { searchParams: Promise<SearchParams> }) => {
+  // El layout también lo controla, pero Next puede renderizar la página sin él
+  // (navegación RSC), y acá se leen datos de todos los usuarios.
+  if (!(await requireAdminUser())) notFound();
+
   const params = await searchParams;
   const page = Math.max(1, Number(params.page) || 1);
   const query = (params.q ?? '').trim();

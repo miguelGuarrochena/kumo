@@ -1243,5 +1243,12 @@
     "error": "Download failed. Please try again.",
     "aria": "Kumo shutdown notice",
     "landing_body": "New accounts are closed. If you already have one, sign in to use it and download your data."
+  },
+  "demo": {
+    "title": "You're viewing a demo.",
+    "body": "The data is sample data and changes are not saved.",
+    "exit": "Exit demo",
+    "cta": "Try the demo, no account needed",
+    "aria": "Demo mode"
   }
 }
