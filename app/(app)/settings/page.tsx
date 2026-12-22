@@ -6,7 +6,6 @@ import { WorkspaceSection, type Member, type Invite } from './WorkspaceSection';
 import { PlanSection } from './PlanSection';
 import { getCurrentWorkspace } from '@/lib/workspace';
 import { getSubscription } from '@/lib/subscription';
-import { getPricing } from '@/lib/pricing';
 import { isAdmin } from '@/lib/admin';
 import { Suspense } from 'react';
 import { GoogleCalendarSection } from './GoogleCalendarSection';
@@ -15,7 +14,6 @@ import {
   isGoogleCalendarFeaturePublic,
 } from '@/lib/calendar/googleConfigured';
 import { getMessages } from '@/lib/i18n/server';
-import { isWhatsAppConfigured } from '@/lib/notifications/whatsapp';
 import { currentWaMonthKey, WA_MONTHLY_CAP } from '@/lib/notifications/waLimits';
 
 const SettingsPage = async () => {
@@ -23,13 +21,10 @@ const SettingsPage = async () => {
   const { data: { user } } = await supabase.auth.getUser();
 
   const ctx = await getCurrentWorkspace();
-  const [subscription, pricing, t] = await Promise.all([
+  const [subscription, t] = await Promise.all([
     getSubscription(),
-    getPricing(),
     getMessages(),
   ]);
-  const whatsappPending =
-    !isWhatsAppConfigured() || process.env.NEXT_PUBLIC_WHATSAPP_PENDING === 'true';
 
   await supabase.rpc('cleanup_duplicate_self_contacts', { ws_id: ctx.workspaceId });
 
@@ -122,7 +117,6 @@ const SettingsPage = async () => {
 
       <PlanSection
         sub={subscription}
-        pricing={pricing}
         waUsageMonth={waUsageMonth}
         waMonthlyCap={WA_MONTHLY_CAP}
       />
@@ -146,8 +140,6 @@ const SettingsPage = async () => {
 
       <ContactsSection
         contacts={contacts ?? []}
-        hasWa={subscription.hasWa}
-        waBillingEnabled={!whatsappPending}
       />
 
       <Suspense fallback={null}>

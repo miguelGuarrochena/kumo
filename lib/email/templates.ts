@@ -2,6 +2,7 @@
 // Outlook) no soportan <style> en el head correctamente. Usamos colores
 // hex directos para evitar CSS variables.
 
+import { formatShutdownDate } from '@/lib/shutdown';
 import type { WorkspaceRole } from '@/lib/supabase/database.types';
 
 const escapeHtml = (s: string): string =>
@@ -130,10 +131,12 @@ export const renderSubscriptionReminderEmail = (p: SubscriptionReminderParams) =
       ? `Tu plan ${plan} vence en un mes`
       : `Tu plan ${plan} vence en una semana`;
 
+  const closing = `Kumo cierra el <strong>${formatShutdownDate('es')}</strong> y ya no se venden planes. Entrá para descargar tus datos.`;
+
   const bodyYearly =
     p.daysLeft === 30
-      ? `El <strong>${expires}</strong> termina tu período anual de <strong>${plan}</strong>. El plan anual <strong>no se renueva solo</strong>: si querés seguir, volvé a suscribirte antes de esa fecha desde Configuración.`
-      : `En <strong>7 días</strong> (el <strong>${expires}</strong>) termina tu plan anual <strong>${plan}</strong>. No hay cobro automático después — renovalo solo si lo necesitás.`;
+      ? `El <strong>${expires}</strong> termina tu período anual de <strong>${plan}</strong>. ${closing}`
+      : `En <strong>7 días</strong> (el <strong>${expires}</strong>) termina tu plan anual <strong>${plan}</strong>. No hay ningún cobro después. ${closing}`;
 
   const bodyMonthly =
     p.daysLeft === 30

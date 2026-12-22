@@ -19,7 +19,6 @@ import { formatMoney, trimNumber, newId } from './dividirUtils';
 import { CurrencyPicker } from './CurrencyPicker';
 import { ItemsEditor } from './ItemsEditor';
 import { OcrPaywallSheet } from '@/components/OcrPaywallSheet';
-import { startBillingCheckout } from '@/lib/billing/startCheckout';
 import {
   buildPaymentWhatsAppText,
   copyPaymentDetails,
@@ -29,15 +28,11 @@ import {
 type Props = {
   contacts: ContactLite[];
   hasOcrAccess: boolean;
-  trialDaysLeft: number | null;
-  pricing: import('@/lib/pricing').Pricing;
 };
 
 export const DividirTab = ({
   contacts,
   hasOcrAccess,
-  trialDaysLeft,
-  pricing,
 }: Props) => {
   const { t, locale } = useT();
   const router = useRouter();
@@ -60,7 +55,6 @@ export const DividirTab = ({
   const [items, setItems] = useState<ItemRow[]>([]);
   const [ocrLoading, setOcrLoading] = useState(false);
   const [ocrPaywallOpen, setOcrPaywallOpen] = useState(false);
-  const [ocrCheckoutLoading, setOcrCheckoutLoading] = useState<string | null>(null);
   const [creatingContact, setCreatingContact] = useState(false);
   const [paidParts, setPaidParts] = useState<Set<string>>(() => new Set());
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -518,27 +512,7 @@ export const DividirTab = ({
         )}
       </button>
 
-      <OcrPaywallSheet
-        open={ocrPaywallOpen}
-        onClose={() => setOcrPaywallOpen(false)}
-        pricing={pricing}
-        product="ocr"
-        loadingKey={ocrCheckoutLoading}
-        trialDaysLeft={trialDaysLeft}
-        onCheckout={async (product, interval) => {
-          const key = `${product}-${interval}`;
-          setOcrCheckoutLoading(key);
-          try {
-            const data = await startBillingCheckout(product, interval);
-            if (data.url) window.location.href = data.url;
-            else toast.error(data.error ?? t.billing.checkout_error);
-          } catch {
-            toast.error(t.billing.connect_error);
-          } finally {
-            setOcrCheckoutLoading(null);
-          }
-        }}
-      />
+      <OcrPaywallSheet open={ocrPaywallOpen} onClose={() => setOcrPaywallOpen(false)} />
 
       <div>
         <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">{t.split.mode}</label>
