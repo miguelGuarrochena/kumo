@@ -14,11 +14,7 @@ export const renderShutdownEmail = ({ appUrl }: { appUrl: string }) => {
     `Te escribimos para avisarte que Kumo cierra. Vas a poder usarlo con normalidad hasta el <strong>${date}</strong>. Después de esa fecha la app deja de estar disponible.`,
     '<strong>Descargá tus datos antes.</strong> Entrá con tu cuenta y tocá «Descargar todas mis planillas», arriba de todo. Te llevás un Excel con tus gastos e ingresos, divisiones, saldos, presupuestos, recordatorios, listas de compras y contactos, de todos tus espacios.',
   ];
-  const closing = [
-    '<strong>Si tenés un plan pago</strong>, lo conservás mientras tanto y podés cancelarlo cuando quieras desde Configuración. Ya no vendemos planes nuevos. Si tenés dudas sobre un cobro, respondé este email.',
-    'Gracias por haber usado Kumo.',
-  ];
-  const english = `Kumo is shutting down on ${formatShutdownDate('en')}. Please sign in before then and tap “Download all my spreadsheets” to keep a copy of your data. If you have a paid plan, you can cancel it from Settings.`;
+  const english = `Kumo is shutting down on ${formatShutdownDate('en')}. Please sign in before then and tap “Download all my spreadsheets” to keep a copy of your data.`;
 
   const p = (content: string) =>
     `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#475569;">${content}</p>`;
@@ -49,7 +45,7 @@ export const renderShutdownEmail = ({ appUrl }: { appUrl: string }) => {
                   </td>
                 </tr>
               </table>
-              ${closing.map(p).join('\n              ')}
+              ${p('Gracias por haber usado Kumo.')}
             </td>
           </tr>
           <tr>
@@ -61,7 +57,7 @@ export const renderShutdownEmail = ({ appUrl }: { appUrl: string }) => {
             <td style="padding:20px 32px;border-top:1px solid #f1f5f9;background:#f8fafc;text-align:center;">
               <p style="margin:0;font-size:12px;line-height:1.5;color:#64748b;">
                 Recibís este email porque tenés una cuenta en Kumo.<br>
-                Dudas: <a href="mailto:info@kumo-app.com" style="color:#0369a1;">info@kumo-app.com</a>
+                Es un mensaje automático: no hace falta responderlo.
               </p>
             </td>
           </tr>
