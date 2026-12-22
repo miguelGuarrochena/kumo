@@ -45,13 +45,14 @@ declare module 'resend' {
 }
 
 declare module 'xlsx' {
+  export type WorkBook = { SheetNames: string[]; Sheets: Record<string, any> };
   export const utils: {
     aoa_to_sheet: (data: any[][]) => any;
-    book_new: () => any;
+    book_new: () => WorkBook;
     book_append_sheet: (wb: any, ws: any, name: string) => void;
     decode_range: (ref: string) => { s: { c: number; r: number }; e: { c: number; r: number } };
     encode_cell: (cell: { r: number; c: number }) => string;
   };
-  export function write(wb: any, opts: { type: 'buffer' | 'array' | 'binary' | 'base64'; bookType: 'xlsx' }): any;
+  export function write(wb: any, opts: { type: 'buffer' | 'array' | 'binary' | 'base64'; bookType: 'xlsx'; compression?: boolean }): any;
   export function read(data: any, opts?: any): any;
 }
