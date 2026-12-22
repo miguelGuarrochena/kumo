@@ -6,7 +6,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kumo-app.com';
 const COPY = {
   es: {
     description:
-      'App de finanzas personales gratis: gastos, vencimientos, recordatorios y WhatsApp. Escaneo de tickets con IA como complemento de pago opcional.',
+      'App de finanzas personales: gastos, vencimientos, recordatorios y escaneo de tickets con IA.',
     featureList: [
       'Carga de gastos con categorías',
       'OCR de tickets desde foto',
@@ -20,7 +20,7 @@ const COPY = {
   },
   en: {
     description:
-      'Free personal finance app: expenses, due dates, reminders, and WhatsApp. Optional paid AI receipt scanning add-on.',
+      'Personal finance app: expenses, due dates, reminders, and AI receipt scanning.',
     featureList: [
       'Expense tracking with categories',
       'Receipt OCR from photos',
@@ -49,21 +49,6 @@ const buildData = (locale: Locale) => {
         description: copy.description,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Web',
-        offers: [
-          {
-            '@type': 'Offer',
-            name: 'Plan Free',
-            price: '0',
-            priceCurrency: 'ARS',
-          },
-          {
-            '@type': 'Offer',
-            name: 'Plan Pro',
-            price: '3500',
-            priceCurrency: 'ARS',
-            eligibleDuration: { '@type': 'QuantitativeValue', value: '1', unitCode: 'MON' },
-          },
-        ],
         featureList: copy.featureList,
         inLanguage: ['es', 'en'],
       },

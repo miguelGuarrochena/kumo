@@ -69,7 +69,7 @@ const HomePage = async () => {
               key={label}
               className="text-xs font-medium px-2.5 py-1 rounded-full bg-mint-100 dark:bg-mint-500/20 text-mint-700 dark:text-mint-300"
             >
-              {label} · {t.chip_free_suffix}
+              {label}
             </span>
           ))}
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300">

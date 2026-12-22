@@ -13,7 +13,7 @@ const AcceptInvitePage = async ({
   const { token } = await searchParams;
 
   if (!token) {
-    return <ErrorScreen title="Link inv?lido" message="Falta el token del invite." />;
+    return <ErrorScreen title="Link inválido" message="Falta el token del invite." />;
   }
 
   const supabase = await createClient();
@@ -30,7 +30,7 @@ const AcceptInvitePage = async ({
     .maybeSingle();
 
   if (!invite) {
-    return <ErrorScreen title="Invitaci?n no encontrada" message="El link es inv?lido o fue revocado." />;
+    return <ErrorScreen title="Invitación no encontrada" message="El link es inválido o fue revocado." />;
   }
 
   type InviteRow = {
@@ -45,14 +45,14 @@ const AcceptInvitePage = async ({
   const inv = invite as unknown as InviteRow;
 
   if (inv.accepted_at) {
-    return <ErrorScreen title="Ya usado" message="Este link de invitaci?n ya fue aceptado." />;
+    return <ErrorScreen title="Ya usado" message="Este link de invitación ya fue aceptado." />;
   }
 
   if (new Date(inv.expires_at) < new Date()) {
     return (
       <ErrorScreen
         title="Link vencido"
-        message="El link de invitaci?n venci?. Pedile al admin que te mande uno nuevo."
+        message="El link de invitación venció. Pedile al admin que te mande uno nuevo."
       />
     );
   }
@@ -61,7 +61,7 @@ const AcceptInvitePage = async ({
     return (
       <ErrorScreen
         title="Email distinto"
-        message={`Este invite es para ${inv.email}. Inici? sesi?n con ese email para aceptarlo.`}
+        message={`Este invite es para ${inv.email}. Iniciá sesión con ese email para aceptarlo.`}
       />
     );
   }
@@ -75,7 +75,7 @@ const AcceptInvitePage = async ({
     return <ErrorScreen title="Error" message={insErr.message} />;
   }
 
-  // Contacto "Yo" para el invitee: aparece en "Qui?n pag?" y al dividir gastos.
+  // Contacto "Yo" para el invitee: aparece en "Quién pagó" y al dividir gastos.
   const inviteeName =
     user.user_metadata?.full_name?.split(' ')[0] ??
     user.user_metadata?.name?.split(' ')[0] ??
@@ -102,9 +102,9 @@ const AcceptInvitePage = async ({
     <div className="min-h-screen grid place-items-center p-6">
       <div className="kumo-card p-8 max-w-md w-full text-center space-y-3">
         <div className="w-12 h-12 rounded-full bg-mint-100 dark:bg-mint-500/20 text-mint-500 grid place-items-center mx-auto text-2xl">
-          ?
+          ✓
         </div>
-        <h1 className="text-xl font-bold">?Listo!</h1>
+        <h1 className="text-xl font-bold">¡Listo!</h1>
         <p className="text-slate-600 dark:text-slate-300">
           Ya sos {inv.role === 'admin' ? 'administrador' : 'lector'} de{' '}
           <strong>{inv.workspaces?.name ?? 'el workspace'}</strong>.
