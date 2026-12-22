@@ -1,10 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Public routes', () => {
-  test('landing page carga y muestra CTA', async ({ page }) => {
+  test('landing page muestra el cierre y solo permite iniciar sesión', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/Kumo/);
-    await expect(page.getByRole('link', { name: /empezar|get started/i }).first()).toBeVisible();
+    await expect(page.locator('body')).toContainText('Kumo cierra el 28 de febrero de 2027');
+    await expect(page.getByRole('link', { name: /iniciar sesión/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /crear mi cuenta|empezar gratis/i })).toHaveCount(0);
   });
 
   test('landing explica gratis vs Pro', async ({ page }) => {

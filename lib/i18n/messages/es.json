@@ -749,9 +749,6 @@
     "tagline_pre": "Tus gastos,",
     "tagline_highlight": "como una nube perfecta",
     "hero_desc": "Cargá gastos en segundos, programá vencimientos, recibí avisos por WhatsApp y nunca te olvides de un cumpleaños ni de pagar el alquiler.",
-    "cta_primary": "Empezar gratis",
-    "cta_secondary": "Ver cómo funciona ↓",
-    "hero_fineprint": "Sin tarjeta. Sin instalación. Privacidad por diseño.",
     "login": "Iniciar sesión",
     "features_title": "Todo lo que necesitás para no perder el control",
     "features_subtitle": "Sin hojas de Excel, sin recordatorios olvidados.",
@@ -774,9 +771,6 @@
     "step2_desc": "Con la cámara, escribiéndolos o desde un ticket pasado. Vienen categorías por default.",
     "step3_title": "Conectá WhatsApp (opcional)",
     "step3_desc": "Agregá tu número y los de quien quieras. Te avisamos antes de cada vencimiento.",
-    "final_cta_title": "Empezá hoy. Es gratis.",
-    "final_cta_desc": "Tardás menos en empezar que en armar un Excel.",
-    "final_cta_button": "Crear mi cuenta",
     "hero_desc_free_label": "Gratis:",
     "hero_desc_free_list": "gastos e ingresos, dividir cuentas, presupuestos, calendario, compras, push y espacios compartidos.",
     "hero_desc_pro_label": "Opcional (Pro):",
@@ -1257,7 +1251,9 @@
     "or_separator": "o",
     "error_auth_failed": "No pudimos completar el login. Probá de nuevo.",
     "error_no_user": "La sesión no se creó correctamente. Probá de nuevo.",
-    "error_missing_code": "Falta el código de autenticación."
+    "error_missing_code": "Falta el código de autenticación.",
+    "existing_accounts_only": "Solo para cuentas existentes: ya no se crean cuentas nuevas.",
+    "error_signup_disabled": "No hay una cuenta con ese email, y Kumo ya no acepta cuentas nuevas."
   },
   "shutdown": {
     "title": "Kumo cierra el {date}.",
@@ -1266,6 +1262,7 @@
     "preparing": "Preparando…",
     "downloaded": "Planillas descargadas",
     "error": "No se pudo descargar. Probá de nuevo.",
-    "aria": "Aviso de cierre de Kumo"
+    "aria": "Aviso de cierre de Kumo",
+    "landing_body": "Ya no se crean cuentas nuevas. Si ya tenés una, entrá para usarla y descargar tus datos."
   }
 }

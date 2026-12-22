@@ -13,6 +13,7 @@ import {
 import { getPricing } from '@/lib/pricing';
 import { isWaBillingEnabled } from '@/lib/billing/waBilling';
 import { getLocale, getMessages } from '@/lib/i18n/server';
+import { formatShutdownDate } from '@/lib/shutdown';
 
 const HomePage = async () => {
   const supabase = await createClient();
@@ -80,25 +81,19 @@ const HomePage = async () => {
           </span>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="kumo-card max-w-xl mx-auto p-5 sm:p-6 space-y-4">
+          <div>
+            <p className="font-semibold">{m.shutdown.title.replace('{date}', formatShutdownDate(locale))}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{m.shutdown.landing_body}</p>
+          </div>
           <Link
             href="/auth/login"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl kumo-gradient text-white font-semibold shadow-lg hover:opacity-90 active:scale-95 transition-all"
           >
-            {t.cta_primary}
+            {t.login}
             <ArrowRight className="w-4 h-4" />
           </Link>
-          <a
-            href="#features"
-            className="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 px-4 py-3"
-          >
-            {t.cta_secondary}
-          </a>
         </div>
-
-        <p className="mt-6 text-xs text-slate-500 dark:text-slate-500">
-          {t.hero_fineprint}
-        </p>
       </section>
 
       {/* Features */}
@@ -229,22 +224,6 @@ const HomePage = async () => {
             description={t.step3_desc}
           />
         </ol>
-      </section>
-
-      {/* Final CTA */}
-      <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center">
-        <CloudLogo className="w-16 h-16 mx-auto mb-4" />
-        <h2 className="text-2xl sm:text-3xl font-bold mb-3">{t.final_cta_title}</h2>
-        <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm sm:text-base">
-          {t.final_cta_desc}
-        </p>
-        <Link
-          href="/auth/login"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl kumo-gradient text-white font-semibold shadow-lg hover:opacity-90 active:scale-95 transition-all"
-        >
-          {t.final_cta_button}
-          <ArrowRight className="w-4 h-4" />
-        </Link>
       </section>
 
       <Footer variant="public" />
