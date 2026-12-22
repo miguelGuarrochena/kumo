@@ -10,8 +10,6 @@ import {
   Wallet, Bell, ShoppingCart, BarChart3, MessageCircle, Camera, ArrowRight,
   Sparkles, PiggyBank,
 } from 'lucide-react';
-import { getPricing } from '@/lib/pricing';
-import { isWaBillingEnabled } from '@/lib/billing/waBilling';
 import { getLocale, getMessages } from '@/lib/i18n/server';
 import { formatShutdownDate } from '@/lib/shutdown';
 
@@ -26,8 +24,6 @@ const HomePage = async () => {
   const locale = await getLocale();
   const m = await getMessages();
   const t = m.landing;
-  const waBillingOn = isWaBillingEnabled();
-  const pricing = getPricing();
 
   return (
     <main className="min-h-screen relative overflow-hidden">
@@ -157,75 +153,6 @@ const HomePage = async () => {
         </div>
       </section>
 
-      {/* Paid add-ons — filtramos los planes que dependen de WhatsApp automático
-          (WA solo + Bundle) cuando esa función no está pública. Si no queda
-          ningún plan disponible, ocultamos toda la sección. */}
-      {(() => {
-        const plans = [
-          { icon: Camera, title: t.plan_ocr_title, price: pricing.ocr.monthly, desc: t.plan_ocr_desc, available: true, highlight: !waBillingOn },
-          { icon: MessageCircle, title: t.plan_wa_title, price: pricing.wa.monthly, desc: t.plan_wa_desc, available: waBillingOn },
-          { icon: Wallet, title: t.plan_bundle_title, price: pricing.bundle.monthly, desc: t.plan_bundle_desc, available: waBillingOn, highlight: waBillingOn },
-        ] as { icon: typeof Camera; title: string; price: string; desc: string; available: boolean; highlight?: boolean }[];
-        const visiblePlans = plans.filter((p) => p.available);
-        if (visiblePlans.length === 0) return null;
-
-        return (
-          <section id="plans" className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
-            <h2 className="text-2xl sm:text-3xl font-bold text-center mb-2">{t.plans_title}</h2>
-            <p className="text-center text-slate-500 dark:text-slate-400 mb-8 text-sm sm:text-base">
-              {t.plans_subtitle}
-            </p>
-
-            <div className="space-y-3">
-              {visiblePlans.map(({ icon: Icon, title, price, desc, highlight }) => (
-                <div
-                  key={title}
-                  className={`kumo-card p-5 sm:p-6 border-2 ${highlight ? 'border-amber-300/60 dark:border-amber-500/40' : 'border-slate-200/80 dark:border-slate-700'}`}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className={`w-11 h-11 rounded-xl grid place-items-center shrink-0 ${highlight ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-600' : 'bg-sky-100 dark:bg-sky-500/20 text-sky-600'}`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold">{title}</h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">{desc}</p>
-                      <p className="text-sm font-bold mt-2">{price}{t.plan_per_month_suffix}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-500 text-center mt-6">
-              {t.plans_footnote}
-            </p>
-          </section>
-        );
-      })()}
-
-      {/* How it works */}
-      <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10">
-          {t.how_title}
-        </h2>
-        <ol className="space-y-6">
-          <Step
-            n="1"
-            title={t.step1_title}
-            description={t.step1_desc}
-          />
-          <Step
-            n="2"
-            title={t.step2_title}
-            description={t.step2_desc}
-          />
-          <Step
-            n="3"
-            title={t.step3_title}
-            description={t.step3_desc}
-          />
-        </ol>
-      </section>
-
       <Footer variant="public" />
     </main>
   );
@@ -256,21 +183,5 @@ const Feature = ({ icon, title, description, tone }: FeatureProps) => {
       <h3 className="font-semibold mb-1">{title}</h3>
       <p className="text-sm text-slate-500 dark:text-slate-400">{description}</p>
     </div>
-  );
-};
-
-type StepProps = { n: string; title: string; description: string };
-
-const Step = ({ n, title, description }: StepProps) => {
-  return (
-    <li className="flex items-start gap-4">
-      <span className="shrink-0 w-9 h-9 rounded-full kumo-gradient text-white grid place-items-center font-bold text-sm shadow-sm">
-        {n}
-      </span>
-      <div>
-        <h3 className="font-semibold mb-0.5">{title}</h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{description}</p>
-      </div>
-    </li>
   );
 };
